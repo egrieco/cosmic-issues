@@ -59,3 +59,42 @@ A list of issues I've noticed in COSMIC:
 - Screen capture by window is incosistent: When clicking window mode all windows disappear. Worked at home with dual monitors. Didn't work at HeatSync on only the laptop.
 - Need to be able to auto-hide the screen capture tools during selection drag or be able to drag the tools to a different location. The tools obscure part of the screen making selection difficult.
 - Feature request: OCR in the screen capture tool
+
+## Fixed Issues
+
+Fixes I've found for some issues with COSMIC:
+
+### Cannot bind individual function keys
+
+Function keys can be bound without a modifier, just not via the graphical system settings app. Setup the binding in system prefs, then remove the modifier in `~/.config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom`.
+
+```ron
+    (
+        modifiers: [],
+        key: "F12",
+        description: Some("Recordbox"),
+    ): Spawn("/path/to/recordbox"),
+```
+
+### Some apps drawing too big
+
+#### Firefox
+
+In `about:config` set `browser.display.os-zoom-behavior = 0`
+
+#### Electron
+
+The programs and how they can be made to render at the correct size.
+
+- Signal:
+  - `signal-desktop --force-device-scale-factor=1 --enable-features=UseOzonePlatform --ozone-platform=wayland`
+  - `ELECTRON_OZONE_PLATFORM_HINT=wayland signal-desktop --force-device-scale-factor=1`
+- VSCodium: `ELECTRON_OZONE_PLATFORM_HINT=wayland codium --force-device-scale-factor=1`
+- Freetube: `ELECTRON_OZONE_PLATFORM_HINT=wayland freetube --force-device-scale-factor=1`
+
+#### Rust GTK4
+
+Not sure how to fix these yet.
+
+- Recordbox (Not Electron, Rust, GTK4 I believe)
+- Pika backup
